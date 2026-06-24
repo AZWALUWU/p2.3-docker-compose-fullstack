@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  # Kita lakukan bind-mount untuk backend agar mendukung hot-reloading saat development
+  backend:
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+
+  # Kita lakukan hal yang sama untuk frontend
+  frontend:
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
